@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-cos"
+version = "0.1.0"
+description = "Personal AI Chief-of-Staff - Local Edition"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Pramod Toraskar"}
+]
+keywords = ["ai", "assistant", "productivity", "local", "ollama", "claude"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "anthropic>=0.18.0",
+    "langchain>=0.1.0",
+    "langchain-community>=0.0.20",
+    "chromadb>=0.4.22",
+    "duckdb>=0.10.0",
+    "typer>=0.9.0",
+    "rich>=13.7.0",
+    "prompt-toolkit>=3.0.0",
+    "schedule>=1.2.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "pyyaml>=6.0.1",
+    "pandas>=2.1.0",
+    "numpy>=1.26.0",
+    "python-dateutil>=2.8.2",
+    "pytz>=2024.1",
+]
+
+[project.optional-dependencies]
+claude = [
+    "langchain-anthropic>=0.1.0",
+]
+jira = [
+    "jira>=3.5.0",
+]
+slack = [
+    "slack-sdk>=3.26.0",
+]
+
+[project.scripts]
+ai-cos = "cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/ai-cos"
+Documentation = "https://github.com/yourusername/ai-cos#readme"
+Repository = "https://github.com/yourusername/ai-cos"
+
+[tool.setuptools]
+packages = ["src"]
+py-modules = ["cli", "config", "scheduler", "tui"]
+
+[tool.setuptools.package-data]
+"*" = ["*.md", "*.txt", "*.toml"]
+
